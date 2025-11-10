@@ -1,0 +1,108 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Appartements de la Résidence</h2>
+    <button class="btn btn-outline-secondary" routerLink="/residences">
+      <i class="fas fa-arrow-left"></i> Retour aux résidences
+    </button>
+  </div>
+
+  <!-- Affichage du nom de la résidence -->
+  <div class="alert alert-info mb-4" *ngIf="residence">
+    <h4 class="mb-0"><i class="fas fa-building me-2"></i> {{ residence.name }}</h4>
+  </div>
+
+  <!-- Tableau des appartements -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>Numéro</th>
+          <th>Étage</th>
+          <th>Surface</th>
+          <th>Catégorie</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of apartments">
+          <td>{{ a.apartNum }}</td>
+          <td>{{ a.floorNum }}</td>
+          <td>{{ a.surface }} m²</td>
+          <td>{{ a.category }}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-info" (click)="openDetailsModal(a)">
+                <i class="fas fa-info-circle"></i> Détails
+              </button>
+              <button class="btn btn-sm btn-primary" (click)="openReservationForm(a)">
+                <i class="fas fa-calendar-alt"></i> Réserver
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Message si aucun appartement -->
+  <div class="alert alert-warning" *ngIf="apartments.length === 0">
+    <i class="fas fa-exclamation-triangle me-2"></i> Aucun appartement disponible pour cette résidence.
+  </div>
+</div>
+
+<!-- Modal de détails -->
+<div class="modal fade" id="apartmentDetailsModal" tabindex="-1" aria-labelledby="apartmentDetailsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title" id="apartmentDetailsModalLabel">
+          <i class="fas fa-home me-2"></i> Détails de l'Appartement
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" *ngIf="selectedApartment">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="apartment-info">
+              <h4 class="mb-4">Informations générales</h4>
+              <p><strong>Numéro :</strong> {{ selectedApartment.apartNum }}</p>
+              <p><strong>Étage :</strong> {{ selectedApartment.floorNum }}</p>
+              <p><strong>Surface :</strong> {{ selectedApartment.surface }} m²</p>
+              <p><strong>Catégorie :</strong> {{ selectedApartment.category }}</p>
+              <p><strong>Résidence :</strong> {{ getResidence(selectedApartment.ResidenceId) }}</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="apartment-features">
+              <h4 class="mb-4">Caractéristiques</h4>
+              <p><strong>Terrasse :</strong> {{ selectedApartment.terrace }}</p>
+              <p *ngIf="selectedApartment.terrace === 'oui'"><strong>Surface terrasse :</strong> {{ selectedApartment.surfaceterrace }} m²</p>
+              <div class="mt-4">
+                <h5>Équipements</h5>
+                <ul class="list-group">
+                  <li class="list-group-item"><i class="fas fa-check text-success me-2"></i> Cuisine équipée</li>
+                  <li class="list-group-item"><i class="fas fa-check text-success me-2"></i> Salle de bain moderne</li>
+                  <li class="list-group-item"><i class="fas fa-check text-success me-2"></i> Chauffage central</li>
+                  <li class="list-group-item"><i class="fas fa-check text-success me-2"></i> Double vitrage</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Formulaire de réservation -->
+      <div class="reservation-section">
+        <app-reservation-form
+          [apartment]="selectedApartment"
+          (reservationComplete)="onReservationComplete($event)"
+        ></app-reservation-form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>

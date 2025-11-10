@@ -1,0 +1,433 @@
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --accent-color: #e74c3c;
+  --success-color: #2ecc71;
+  --warning-color: #f39c12;
+  --info-color: #1abc9c;
+  --light-color: #ecf0f1;
+  --dark-color: #2c3e50;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
+  --transition-fast: all 0.2s ease;
+  --transition-normal: all 0.3s ease;
+  --transition-slow: all 0.5s ease;
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+}
+
+/* Styles généraux */
+.dashboard-container {
+  background-color: #f8f9fa;
+  border-radius: var(--border-radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-header {
+  position: relative;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(44, 62, 80, 0.1);
+}
+
+.dashboard-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.dashboard-header p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+
+.dashboard-header .date {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  background-color: var(--light-color);
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+/* Cartes de statistiques */
+.stats-card {
+  background: white;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  border: none;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.stats-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-md);
+}
+
+.stats-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  z-index: 2;
+}
+
+.stats-card.primary::before {
+  background: var(--primary-color);
+}
+
+.stats-card.success::before {
+  background: var(--success-color);
+}
+
+.stats-card.danger::before {
+  background: var(--accent-color);
+}
+
+.stats-card.warning::before {
+  background: var(--warning-color);
+}
+
+.stats-card .card-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  background: rgba(0, 0, 0, 0.05);
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition-normal);
+}
+
+.stats-card:hover .icon {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.stats-card.primary .icon {
+  color: var(--primary-color);
+}
+
+.stats-card.success .icon {
+  color: var(--success-color);
+}
+
+.stats-card.danger .icon {
+  color: var(--accent-color);
+}
+
+.stats-card.warning .icon {
+  color: var(--warning-color);
+}
+
+.stats-card h5 {
+  font-weight: 600;
+  color: #7f8c8d;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stats-card h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+}
+
+.stats-card.primary h2 {
+  color: var(--primary-color);
+}
+
+.stats-card.success h2 {
+  color: var(--success-color);
+}
+
+.stats-card.danger h2 {
+  color: var(--accent-color);
+}
+
+.stats-card.warning h2 {
+  color: var(--warning-color);
+}
+
+.stats-card .trend {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stats-card .trend.up {
+  color: var(--success-color);
+}
+
+.stats-card .trend.down {
+  color: var(--accent-color);
+}
+
+/* Cartes des graphiques */
+.chart-card {
+  background: white;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  border: none;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+  height: 100%;
+  margin-bottom: 30px;
+}
+
+.chart-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.chart-card .card-header {
+  padding: 20px 25px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-card .card-header h5 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark-color);
+}
+
+.chart-card .card-header .actions {
+  display: flex;
+  gap: 10px;
+}
+
+.chart-card .card-header .actions button {
+  background: none;
+  border: none;
+  color: #7f8c8d;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.chart-card .card-header .actions button:hover {
+  color: var(--primary-color);
+}
+
+.chart-card .card-body {
+  padding: 25px;
+  position: relative;
+}
+
+/* Styles pour les graphiques */
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+canvas {
+  max-height: 300px;
+  width: 100% !important;
+}
+
+/* Liste des top résidences */
+.top-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.top-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: var(--transition-fast);
+}
+
+.top-list-item:last-child {
+  border-bottom: none;
+}
+
+.top-list-item:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.top-list-item .name {
+  font-weight: 500;
+  color: var(--dark-color);
+}
+
+.top-list-item .value {
+  font-weight: 600;
+  color: var(--primary-color);
+  background-color: rgba(52, 152, 219, 0.1);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Boutons d'action */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.action-btn {
+  flex: 1;
+  min-width: 200px;
+  padding: 15px 20px;
+  border-radius: var(--border-radius-md);
+  border: none;
+  background: white;
+  color: var(--dark-color);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+  text-decoration: none;
+}
+
+.action-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.action-btn i {
+  font-size: 1.2rem;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  color: white;
+}
+
+.action-btn.success {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  color: white;
+}
+
+.action-btn.danger {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  color: white;
+}
+
+.action-btn.warning {
+  background: linear-gradient(135deg, #d35400, #f39c12);
+  color: white;
+}
+
+/* Loader et messages d'erreur */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 0;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(52, 152, 219, 0.2);
+  border-radius: 50%;
+  border-top-color: var(--secondary-color);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-message {
+  background-color: rgba(231, 76, 60, 0.1);
+  border-left: 4px solid var(--accent-color);
+  padding: 20px;
+  border-radius: var(--border-radius-sm);
+  margin: 20px 0;
+}
+
+.error-message i {
+  color: var(--accent-color);
+  margin-right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .dashboard-container {
+    padding: 20px;
+  }
+
+  .stats-card .icon {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+  }
+
+  .stats-card h2 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header h1 {
+    font-size: 2rem;
+  }
+
+  .dashboard-header .date {
+    position: static;
+    margin-top: 10px;
+    display: inline-block;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .chart-card .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chart-card .card-header .actions {
+    margin-top: 10px;
+  }
+}

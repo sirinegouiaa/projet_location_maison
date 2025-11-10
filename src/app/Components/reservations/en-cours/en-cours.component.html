@@ -1,0 +1,71 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Réservations en cours</h2>
+    <button class="btn btn-outline-primary" (click)="loadData(true)">
+      <i class="fas fa-sync-alt"></i> Actualiser
+    </button>
+  </div>
+
+  <!-- État de chargement -->
+  <div *ngIf="isLoading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="mt-2">Chargement des réservations...</p>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="error" class="alert alert-danger">
+    <i class="fas fa-exclamation-triangle me-2"></i> {{ error }}
+  </div>
+
+  <!-- Aucune réservation -->
+  <div *ngIf="!isLoading && !error && pendingReservations.length === 0" class="alert alert-info">
+    <i class="fas fa-info-circle me-2"></i> Aucune réservation en attente.
+  </div>
+
+  <!-- Liste des réservations -->
+  <div *ngIf="!isLoading && !error && pendingReservations.length > 0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Appartement</th>
+            <th>Résidence</th>
+            <th>Date de réservation</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let reservation of pendingReservations">
+            <td>{{ reservation.id }}</td>
+            <td>
+              <span *ngIf="getApartment(reservation.apartmentId)">
+                Apt. {{ getApartment(reservation.apartmentId)?.apartNum }}
+                ({{ getApartment(reservation.apartmentId)?.category }})
+              </span>
+              <span *ngIf="!getApartment(reservation.apartmentId)" class="text-muted">
+                Inconnu
+              </span>
+            </td>
+            <td>
+              {{ getResidence(getApartment(reservation.apartmentId)?.ResidenceId) }}
+            </td>
+            <td>{{ reservation.dateReservation | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-success" (click)="confirmReservation(reservation.id)">
+                  <i class="fas fa-check"></i> Confirmer
+                </button>
+                <button class="btn btn-sm btn-danger ms-2" (click)="cancelReservation(reservation.id)">
+                  <i class="fas fa-times"></i> Annuler
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

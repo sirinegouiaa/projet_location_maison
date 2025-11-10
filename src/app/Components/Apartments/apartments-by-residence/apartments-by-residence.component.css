@@ -1,0 +1,166 @@
+/* Styles pour la page des appartements par résidence */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h2 {
+  color: #1a3a6b;
+  font-weight: 600;
+}
+
+.alert-info {
+  background-color: #e3f2fd;
+  border-color: #90caf9;
+  color: #0d47a1;
+}
+
+.table {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-dark th {
+  background-color: #1a3a6b;
+  color: white;
+  font-weight: 500;
+  border: none;
+}
+
+tbody tr {
+  transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Bouton réserver */
+.btn-primary {
+  background: linear-gradient(135deg, #1a3a6b, #3498db);
+  color: white;
+  border: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #16325e, #2980b9);
+}
+
+.btn-primary i {
+  margin-right: 5px;
+}
+
+/* Bouton calendrier dans le modal */
+.btn-calendar-modal {
+  background: linear-gradient(135deg, #1a3a6b, #3498db);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-calendar-modal:hover {
+  background: linear-gradient(135deg, #16325e, #2980b9);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Styles pour le modal */
+.modal-content {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: none;
+}
+
+.modal-header {
+  padding: 15px 20px;
+}
+
+.modal-body {
+  padding: 25px;
+}
+
+.reservation-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.reservation-section.show-reservation {
+  display: block;
+  opacity: 1;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apartment-info, .apartment-features {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  height: 100%;
+}
+
+.apartment-info h4, .apartment-features h4 {
+  color: #1a3a6b;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.apartment-info p, .apartment-features p {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.apartment-info strong, .apartment-features strong {
+  color: #1a3a6b;
+  font-weight: 600;
+}
+
+.list-group-item {
+  padding: 12px 15px;
+  transition: all 0.2s ease;
+}
+
+.list-group-item:hover {
+  background-color: #e9ecef;
+  transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .d-flex.gap-2 {
+    flex-direction: column;
+    gap: 0.5rem !important;
+  }
+
+  .btn-primary {
+    width: 100%;
+    height: 36px;
+    border-radius: 6px;
+  }
+}

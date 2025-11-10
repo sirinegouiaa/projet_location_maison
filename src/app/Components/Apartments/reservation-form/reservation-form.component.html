@@ -1,0 +1,97 @@
+<div class="reservation-form-container">
+  <h3 class="form-title">Réserver cet appartement</h3>
+
+  <div *ngIf="apartment" class="apartment-info">
+    <div class="price-info">
+      <span class="price">{{ apartment.prixParNuit }} €</span> / nuit
+    </div>
+  </div>
+
+  <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="reservation-form">
+    <!-- Sélection de dates -->
+    <div class="form-group date-selection">
+      <div class="date-field">
+        <label for="dateDebut">Date d'arrivée</label>
+        <input
+          type="date"
+          id="dateDebut"
+          formControlName="dateDebut"
+          class="form-control"
+          [min]="minDate"
+        />
+        <div *ngIf="reservationForm.get('dateDebut')?.invalid && reservationForm.get('dateDebut')?.touched" class="error-message">
+          Veuillez sélectionner une date d'arrivée.
+        </div>
+      </div>
+
+      <div class="date-field">
+        <label for="dateFin">Date de départ</label>
+        <input
+          type="date"
+          id="dateFin"
+          formControlName="dateFin"
+          class="form-control"
+          [min]="reservationForm.get('dateDebut')?.value || minDate"
+        />
+        <div *ngIf="reservationForm.get('dateFin')?.invalid && reservationForm.get('dateFin')?.touched" class="error-message">
+          Veuillez sélectionner une date de départ.
+        </div>
+      </div>
+    </div>
+
+    <!-- Affichage du prix total -->
+    <div *ngIf="prixTotal > 0 && isAvailable" class="price-total">
+      <div class="price-calculation">
+        <span>Prix total pour votre séjour:</span>
+        <span class="total-amount">{{ prixTotal }} €</span>
+      </div>
+    </div>
+
+    <!-- Message de disponibilité -->
+    <div *ngIf="!isAvailable" class="availability-error">
+      <i class="fas fa-exclamation-circle"></i>
+      Cette période n'est pas disponible. Veuillez sélectionner d'autres dates.
+    </div>
+
+    <!-- Méthode de paiement -->
+    <div class="form-group payment-method">
+      <label>Méthode de paiement</label>
+      <div class="payment-options">
+        <div *ngFor="let method of methodesPayment" class="payment-option">
+          <input
+            type="radio"
+            [id]="method.id"
+            formControlName="methodePaiement"
+            [value]="method.id"
+            class="payment-radio"
+          />
+          <label [for]="method.id" class="payment-label">
+            <i class="payment-icon" [ngClass]="{
+              'fas fa-credit-card': method.id === 'carte',
+              'fas fa-money-check': method.id === 'cheque',
+              'fas fa-money-bill-wave': method.id === 'especes'
+            }"></i>
+            {{ method.name }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="fas fa-exclamation-triangle"></i> {{ errorMessage }}
+    </div>
+
+    <!-- Bouton de soumission -->
+    <button
+      type="submit"
+      class="btn-reserve"
+      [disabled]="reservationForm.invalid || !isAvailable || isLoading"
+    >
+      <span *ngIf="!isLoading">Réserver maintenant</span>
+      <span *ngIf="isLoading" class="spinner">
+        <i class="fas fa-spinner fa-spin"></i> Traitement en cours...
+      </span>
+    </button>
+  </form>
+</div>

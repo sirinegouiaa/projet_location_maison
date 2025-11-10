@@ -1,0 +1,221 @@
+.reservation-form-container {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.form-title {
+  color: #1a3a6b;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.apartment-info {
+  margin-bottom: 20px;
+}
+
+.price-info {
+  font-size: 1.1rem;
+  color: #4b5563;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a3a6b;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+  outline: none;
+}
+
+/* Styles pour la sélection de dates */
+.date-selection {
+  display: flex;
+  gap: 15px;
+}
+
+.date-field {
+  flex: 1;
+}
+
+input[type="date"] {
+  padding: 12px 10px;
+  cursor: pointer;
+  background-color: #f8fafc;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 5px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+}
+
+.price-total {
+  background-color: #f0f9ff;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 20px 0;
+  border-left: 4px solid #3498db;
+}
+
+.price-calculation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  color: #1e293b;
+}
+
+.total-amount {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a3a6b;
+}
+
+.availability-error {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.error-message {
+  color: #b91c1c;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.payment-method {
+  margin-top: 25px;
+}
+
+.payment-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.payment-option {
+  flex: 1;
+  min-width: 120px;
+}
+
+.payment-radio {
+  display: none;
+}
+
+.payment-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background-color: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.payment-radio:checked + .payment-label {
+  border-color: #3498db;
+  background-color: #ebf8ff;
+  box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+}
+
+.payment-icon {
+  font-size: 1.8rem;
+  color: #1a3a6b;
+}
+
+.btn-reserve {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #1a3a6b, #3498db);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-reserve:hover:not(:disabled) {
+  background: linear-gradient(135deg, #16325e, #2980b9);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+}
+
+.btn-reserve:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.spinner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .payment-options {
+    flex-direction: column;
+  }
+
+  .payment-option {
+    width: 100%;
+  }
+
+  .payment-label {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
